@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Colección Stray Sheep · MPA Publishing House</title>
+<title>¡Qué Embole! · Rocío Dopazo · Stray Sheep I</title>
+<meta name="description" content="¡Qué Embole!, de Rocío Dopazo: ebook interactivo en español con Bitácora de Transmutación incluida. Conocé el libro y elegí tu edición."/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <style>
@@ -155,6 +156,19 @@ canvas#universe{position:fixed;inset:0;z-index:0;pointer-events:none}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-0.5deg)}50%{transform:translateY(-15px) rotate(0.5deg)}}
 .col-hero{animation:fadeUp .8s ease forwards}
+.hero-medal{width:clamp(136px,22vw,240px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 40px rgba(220,150,80,0.9)) drop-shadow(0 0 60px rgba(200,120,60,0.45));margin-bottom:1.2rem}
+.hero-offer{margin:1.15rem auto 0;text-align:center;max-width:540px}
+.hero-offer h2{font-family:'Cinzel Decorative',serif;color:var(--text);font-size:clamp(1.2rem,3vw,1.85rem);line-height:1.35;margin-bottom:.55rem}
+.hero-offer p{font-size:.9rem;line-height:1.65;color:rgba(240,232,248,.88);margin-bottom:.5rem}
+.hero-offer .btn-libro{min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin:.35rem;letter-spacing:.11em}
+.buy-cta{min-height:44px;background:linear-gradient(110deg,#d9ab77,#b8845a);color:#1a0520;font-weight:700;border-color:#d9ab77}
+.buy-cta:hover{background:#e4b77f;color:#1a0520}
+.hero-offer .btn-libro-fc{color:#f0b5a4;border-color:#d19a81}
+.libro-desc,.camino-desc,.libro-tagline{color:rgba(240,232,248,.82)}
+#libro,#caminos{scroll-margin-top:1rem}
+@media(max-width:768px){.col-hero{padding:1.6rem 5vw 1.3rem}.hero-medal{width:156px;margin-bottom:.7rem}.col-eyebrow{margin-bottom:.7rem;letter-spacing:.25em}.col-badge{margin-bottom:.9rem}.col-sub{margin-bottom:.7rem;color:rgba(240,232,248,.82)}.col-sep{margin:1rem auto .5rem}.libro-section{padding-top:1rem}.libro-card{gap:1.5rem;padding-bottom:1.2rem;margin-bottom:1.8rem}.hero-offer .btn-libro{margin:.25rem;min-width:210px}.nav{gap:.8rem;padding:1.1rem 5vw}.nav-logo,.nav-back{letter-spacing:.1em;color:#deae83;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}canvas#universe{display:none}}
+
 </style>
 </head>
 <body>
@@ -176,7 +190,7 @@ canvas#universe{position:fixed;inset:0;z-index:0;pointer-events:none}
 
   <!-- HERO COLECCIÓN -->
   <div class="col-hero">
-    <img src="https://i.ibb.co/N2HxKkfR/MDALE.png" alt="Stray Sheep" style="width:240px;height:240px;object-fit:contain;filter:drop-shadow(0 0 40px rgba(220,150,80,0.9)) drop-shadow(0 0 80px rgba(200,120,60,0.5)) drop-shadow(0 0 120px rgba(180,100,50,0.3));margin-bottom:1.2rem"/>
+    <img src="https://i.ibb.co/N2HxKkfR/MDALE.png" alt="Stray Sheep" class="hero-medal" width="240" height="240"/>
   <div class="col-eyebrow">MPA Publishing House · Colección</div>
     <div class="col-badge">
       <img class="col-badge-medal" src="https://i.ibb.co/N2HxKkfR/MDALE.png" alt="Stray Sheep"/>
@@ -184,11 +198,17 @@ canvas#universe{position:fixed;inset:0;z-index:0;pointer-events:none}
     </div>
     <h1 class="col-title">Stray Sheep</h1>
     <p class="col-sub">Narrativa breve, gráfica y de estilo directo. Textos que despiertan. Lecturas que no se olvidan.</p>
+    <div class="hero-offer">
+      <h2>¡Qué Embole! · Stray Sheep I</h2>
+      <p>El arte de reconocer la bola antes del colapso. Ebook interactivo + Bitácora de Transmutación.</p>
+      <a href="https://pay.hotmart.com/S109158177L?off=imaq9ohi&amp;sck=pagina-libro" data-book-checkout class="btn-libro buy-cta">Comprar ebook · ARS $33.000 ↗</a>
+      <a href="#libro" class="btn-libro btn-libro-fc">Conocé el libro ↓</a>
+    </div>
     <div class="col-sep"></div>
   </div>
 
   <!-- LIBROS -->
-  <div class="libro-section">
+  <div class="libro-section" id="libro">
 
     <!-- LIBRO 1: QUE EMBOLE -->
     <div class="libro-card">
@@ -225,7 +245,7 @@ canvas#universe{position:fixed;inset:0;z-index:0;pointer-events:none}
         </div>
         <div>
           <p class="camino-desc">PDF en español de 123 páginas, con 8 accesos a experiencias interactivas y la Bitácora de Transmutación incluida. Recibís el acceso por email tras confirmarse el pago.</p>
-          <a href="https://pay.hotmart.com/S109158177L?off=imaq9ohi&amp;sck=pagina-libro" data-book-checkout class="btn-libro">Comprar ebook · ARS $33.000 ↗</a>
+          <a href="https://pay.hotmart.com/S109158177L?off=imaq9ohi&amp;sck=pagina-libro" data-book-checkout class="btn-libro buy-cta">Comprar ebook · ARS $33.000 ↗</a>
           <a href="#caminos" class="btn-libro btn-libro-fc">Ver edición impresa ↓</a>
         </div>
       </div>
@@ -240,9 +260,9 @@ canvas#universe{position:fixed;inset:0;z-index:0;pointer-events:none}
       <a href="registro.html" class="camino-card" target="_top">
         <img class="camino-icon" src="https://i.ibb.co/hx8p7TNX/OK-v2.png" alt="Físico"/>
         <div class="camino-label">Camino 01 · Físico</div>
-        <div class="camino-title">Reservá el ejemplar impreso</div>
-        <div class="camino-desc">Tapa en tus manos. Prelanzamiento con precio especial, acceso prioritario y contenido extra para quienes reservan antes.</div>
-        <span class="camino-btn">Reservalo →</span>
+        <div class="camino-title">Edición impresa</div>
+        <div class="camino-desc">¿Preferís leer en papel? Estamos preparando el canal de compra con envío. Consultanos por disponibilidad mientras está habilitándose.</div>
+        <span class="camino-btn">Consultar disponibilidad →</span>
       </a>
       <a class="camino-card camino-card-gold" href="https://pay.hotmart.com/S109158177L?off=imaq9ohi&amp;sck=pagina-libro" data-book-checkout>
         <img class="camino-icon" src="https://i.ibb.co/4nrv13Wr/AMATUR-10.png" alt="Digital"/>
