@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Reservá tu lugar · Stray Sheep</title>
+<title>Edición impresa · ¡Qué Embole!</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -27,7 +27,7 @@ canvas#universe{position:fixed;inset:0;z-index:0;pointer-events:none}
 @keyframes blink{0%,100%{opacity:0.4}50%{opacity:1}}
 .badge-text{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.2em;color:var(--fc);text-transform:uppercase}
 
-.stray-line{font-size:0.9rem;font-style:italic;color:var(--td);line-height:1.8;margin-bottom:0.5rem}
+.stray-line{font-size:0.9rem;font-style:italic;color:rgba(240,232,248,.86);line-height:1.8;margin-bottom:0.5rem}
 .stray-line strong{color:var(--fc);font-style:normal}
 
 .sep{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--fc),transparent);margin:1.5rem auto}
@@ -63,73 +63,21 @@ canvas#universe{position:fixed;inset:0;z-index:0;pointer-events:none}
 
   <img class="medal" src="https://i.ibb.co/N2HxKkfR/MDALE.png" alt="Stray Sheep"/>
 
-  <div class="eyebrow">Prelanzamiento exclusivo</div>
-  <h1 class="title">Reservá tu lugar</h1>
-
-  <div class="badge">
-    <div class="badge-dot"></div>
-    <span class="badge-text">Lista de espera · Primer Encuentro 2026</span>
-  </div>
-
-  <p class="stray-line">No cualquiera llega primero.<br/><strong>Vos podés.</strong></p>
-
+  <div class="eyebrow">Stray Sheep · 01</div>
+  <h1 class="title">Edición impresa</h1>
+  <div class="badge"><div class="badge-dot"></div><span class="badge-text">Venta online física en preparación</span></div>
+  <p class="stray-line">¿Preferís tener ¡Qué Embole! entre tus manos?<br/>Consultá disponibilidad y te confirmamos cómo conseguirlo.</p>
   <div class="sep"></div>
-
-  <div class="perks">
-    <div class="perk"><span class="perk-icon">◈</span><span><strong>Precio de prelanzamiento</strong> — acceso al libro antes del lanzamiento oficial con descuento exclusivo.</span></div>
-    <div class="perk"><span class="perk-icon">◈</span><span><strong>Acceso prioritario</strong> — los primeros en anotarse son los primeros en recibir.</span></div>
-    <div class="perk"><span class="perk-icon">◈</span><span><strong>Contenido extra</strong> — material adicional solo para quienes reserven antes del lanzamiento.</span></div>
-  </div>
-
   <div class="form-wrap">
-    <form name="reserva-fisica" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/" id="waitlist-form">
-      <input type="hidden" name="form-name" value="reserva-fisica"/>
-      <p hidden><label>No llenar si sos humano: <input name="bot-field"/></label></p>
-      <div class="form-group">
-        <label class="form-label" for="name">Tu nombre</label>
-        <input class="form-input" type="text" id="name" name="name" placeholder="¿Cómo te llamás?" required/>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="email">Tu mail</label>
-        <input class="form-input" type="email" id="email" name="email" placeholder="tu@mail.com" required/>
-      </div>
-      <button type="submit" class="btn-reservar">Quiero reservarlo →</button>
-    </form>
-    <p class="disclaimer">Sin spam. Solo te escribimos cuando sea importante.</p>
-  </div>
-
-  <div class="success-msg" id="success">
-    <div class="success-title">¡Estás adentro.</div>
-    <p class="success-text">Tu lugar está reservado. Cuando llegue el momento, vas a ser de los primeros en saberlo.<br/><br/><em>Silim.</em> 🐑</p>
+    <a href="mailto:rc@rociodopazo.com?subject=Consulta%20edici%C3%B3n%20impresa%20%C2%A1Qu%C3%A9%20Embole!" class="btn-reservar" style="display:block;text-decoration:none">Consultar edición impresa →</a>
+    <p class="disclaimer">La consulta no es una compra ni requiere ningún pago.</p>
+    <div class="sep"></div>
+    <p class="stray-line">El ebook interactivo con bitácora ya está disponible.</p>
+    <a href="https://pay.hotmart.com/S109158177L?off=imaq9ohi&amp;sck=pagina-fisico" class="btn-reservar" style="display:block;text-decoration:none;color:#1a0520;background:#d9ab77;border-color:#d9ab77">Comprar ebook · ARS $33.000 ↗</a>
   </div>
 </div>
 
 <script>
-// Form submission — Netlify Forms (AJAX)
-function encodeFormData(data) {
-  return Object.keys(data).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(data[k])).join('&');
-}
-document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const form = e.target;
-  const data = Object.fromEntries(new FormData(form).entries());
-  try {
-    const res = await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: encodeFormData(data)
-    });
-    if (res.ok) {
-      form.style.display = 'none';
-      document.getElementById('success').classList.add('show');
-    } else {
-      form.submit();
-    }
-  } catch(err) {
-    form.submit();
-  }
-});
-
 // Canvas universe
 const canvas = document.getElementById('universe');
 const ctx = canvas.getContext('2d');
